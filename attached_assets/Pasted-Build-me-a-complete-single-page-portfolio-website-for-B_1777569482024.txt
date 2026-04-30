@@ -1,0 +1,196 @@
+Build me a complete, single-page portfolio website for "Build With Sam" — 
+a mobile app development brand specializing in FlutterFlow and vibe coding 
+(AI-assisted, no-code app development).
+
+TECH STACK: Plain HTML, CSS, and vanilla JavaScript. Single index.html file. 
+Mobile-responsive. No frameworks.
+
+---
+
+BRAND IDENTITY:
+- Brand name: Build With Sam
+- Developer name: Onwegba Tochukwu Samuel (Samuel / Sam)
+- Logo: I will provide a PNG logo file — reference it as: ./logo.png
+  (the logo is an "S" inside a hexagon, green-to-blue gradient on dark background)
+- Profile photo: I will provide a PNG — reference it as: ./profile.jpg
+- The brand logo has a dark, tech feel (dark background, green-to-blue gradient S)
+
+IMPORTANT COLOR DIRECTION:
+Because the logo is dark + green-to-blue gradient, DO NOT use warm earthy tones.
+Instead, use this palette that complements the logo:
+
+  --bg-dark: #0D0F12        (near black, main dark background)
+  --bg-card: #141720        (slightly lighter card backgrounds)
+  --bg-section: #0A0C0F     (alternate section bg, even darker)
+  --accent-green: #00C896   (the green from the logo gradient)
+  --accent-blue: #0098D4    (the blue from the logo gradient)
+  --accent-glow: rgba(0, 200, 150, 0.12)  (subtle green glow for cards/hover)
+  --text-primary: #F0F2F5   (near white for headings)
+  --text-secondary: #8A94A6 (muted gray for body text)
+  --text-muted: #4A5568     (for labels, small text)
+  --border: rgba(255,255,255,0.07)  (very subtle borders)
+
+This is a DARK, MINIMAL, PREMIUM aesthetic — not earthy or warm.
+
+TYPOGRAPHY:
+- Google Fonts: "Space Grotesk" for headings (bold, technical feel)
+  and "Inter" for body text
+- Import both at the top of the HTML
+
+---
+
+SECTIONS (in this order, single-page scroll):
+
+1. STICKY NAVIGATION
+- Left: logo image (./logo.png), height 40px, next to text "Build With Sam"
+- Right nav links: Work · Services · About · Book a Call · Contact
+- Nav background: #0D0F12 with a very subtle bottom border
+- Active link highlight: accent-green underline
+
+2. HERO SECTION
+- Full viewport height
+- Large headline (Space Grotesk, 64px on desktop):
+  "I build apps that
+   actually ship."
+  (line break intentional — punch and confidence)
+- Subheading (Inter, muted): 
+  "FlutterFlow developer & AI-powered builder. 
+   From idea to App Store — fast, clean, and built to last."
+- Two CTA buttons side by side:
+    • "See My Work" → scrolls to portfolio (outlined style, accent-green border)
+    • "Book a Free Call" → scrolls to booking (filled, accent-green background, dark text)
+- Behind the text: very subtle animated dot grid or floating particle effect 
+  using canvas (keep it very minimal, not distracting)
+- Logo centered above headline, large (120px)
+
+3. SOCIAL PROOF / TRUST BAR
+- Thin section, just one line, centered:
+  "5+ apps shipped · FlutterFlow certified · Clients across 3 continents"
+- Separated by small dot dividers
+- Text in text-muted color, uppercase, letter-spacing
+
+4. WORK / PORTFOLIO SECTION
+- Section label (small caps, accent-green): "Selected Work"
+- Section heading: "Apps I've Built"
+- Grid of 3 project cards (placeholder — I'll update content later)
+- Each card:
+    - 16:9 image placeholder (bg: var(--bg-card), border: var(--border))
+    - App name in text-primary
+    - 1-line description in text-secondary
+    - Small tag pills (e.g. "FlutterFlow" "iOS" "Firebase") 
+      styled in dark bg + green border
+    - "View Project →" link in accent-green
+- Cards have a subtle green glow on hover (box-shadow: 0 0 24px var(--accent-glow))
+
+5. SERVICES SECTION
+- Section label: "What I Do"
+- Section heading: "Services"
+- 3 cards in a row:
+    1. "MVP App Development"
+       — "I take your idea from wireframe to live app in weeks, 
+          not months. Built with FlutterFlow for speed without compromise."
+    2. "AI-Powered (Vibe) Coding"
+       — "I use the latest AI tools to build features faster, 
+          smarter, and leaner — so your budget goes further."
+    3. "FlutterFlow Consulting"
+       — "Already building on FlutterFlow? I'll help you 
+          unblock, optimize, and ship with confidence."
+- Each card has a minimal icon (use a simple CSS/SVG shape or Unicode symbol)
+- Below all 3 cards, a centered CTA block:
+    Heading: "Ready to build something?"
+    Subtext: "Every project starts with a conversation. 
+              Book a free 30-min discovery call — no pitch, no pressure."
+    Button: "Book a Free Call →" (filled, accent-green)
+
+6. ABOUT / WHO IS SAM SECTION
+- Section label: "The Builder"
+- Left column: profile photo (./profile.jpg), 
+  large, rounded corners (16px), no circular crop
+- Right column:
+    - Small heading: "Who is Build With Sam?"
+    - Paragraph:
+      "I'm Samuel — a mobile app developer based in Nigeria, 
+       building products for founders, startups, and businesses 
+       across the world. I specialize in FlutterFlow and vibe coding — 
+       a modern approach that combines no-code tools with AI assistance 
+       to ship apps faster than traditional development, without cutting corners 
+       on quality or design."
+    - Second paragraph:
+      "When you work with me, you're not getting a factory. You're getting 
+       a focused builder who cares about your product, communicates clearly, 
+       and delivers what he promises."
+    - Skills as pill tags (dark bg, thin accent-green border, green text):
+      FlutterFlow · Vibe Coding · Firebase · Supabase · 
+      UI/UX Design · API Integration · App Store Deployment · Dart
+
+7. BOOK A CALL SECTION
+- Slightly different background (--bg-section) to visually separate
+- Section label: "Let's Talk"
+- Heading: "Book a Free Discovery Call"
+- Subtext: 
+  "Tell me about your app idea. We'll spend 30 minutes talking through 
+   your vision, timeline, and what it takes to build it. 
+   Completely free, zero obligation."
+- Calendly inline embed widget:
+  Replace URL with: https://calendly.com/buildwithsam03/30min
+  Wrap in a card container with: 
+  background: var(--bg-card), border: 1px solid var(--border), border-radius: 16px
+  min-height: 650px
+
+8. CONTACT SECTION
+- Section label: "Get in Touch"
+- Heading: "Start a Project"
+- Two-column layout:
+    Left: form fields
+      - Name (input)
+      - Email (input)
+      - Tell me about your app (textarea, 5 rows)
+      - Estimated budget (dropdown):
+          Options: Just exploring / Under $500 / $500 – $1,500 / 
+                   $1,500 – $3,000 / $3,000+ / Let's discuss
+      - Submit: "Send Message →" button (filled, accent-green bg)
+    Right: 
+      - "Or reach me directly" heading
+      - Email address: buildwithsam03@gmail.com
+      - Social links as labeled rows (not just icons):
+          Twitter/X · LinkedIn · GitHub
+        Each with a small arrow → on hover
+- On form submit: hide form, show a success message card:
+  "✓ Message received. I'll get back to you within 24 hours."
+  (styled in accent-green)
+
+9. FOOTER
+- Dark background
+- Left: logo + "Build With Sam" wordmark
+- Center: nav links (Work · Services · About · Contact)
+- Right: "© 2025 Build With Sam. All rights reserved."
+- Very top of footer: a thin line in accent-green (1px, full width)
+
+---
+
+GLOBAL STYLES & DETAILS:
+- Smooth scroll: html { scroll-behavior: smooth }
+- All section padding: 100px top/bottom on desktop, 60px on mobile
+- Fade-in on scroll: use IntersectionObserver to add a 'visible' class 
+  that triggers: opacity 0→1 + translateY(20px→0), transition 0.6s ease
+- All section labels (small caps above headings): 
+  font-size: 12px, letter-spacing: 3px, color: accent-green, 
+  text-transform: uppercase, margin-bottom: 8px
+- All primary section headings: Space Grotesk, 42px, text-primary, font-weight: 700
+- Form inputs: 
+  background: var(--bg-card), border: 1px solid var(--border), 
+  color: var(--text-primary), border-radius: 8px, padding: 12px 16px
+  On focus: border-color: var(--accent-green), outline: none
+- Buttons:
+  border-radius: 8px, padding: 14px 28px, font-weight: 600, 
+  font-family: Space Grotesk, cursor: pointer, transition: all 0.2s
+  Filled: bg accent-green, color #0D0F12
+  Outlined: bg transparent, border: 1.5px solid accent-green, color: accent-green
+  Hover on both: slight scale(1.03) + opacity bump
+- Mobile breakpoint at 768px:
+  - Nav collapses to hamburger menu
+  - All grids go to single column
+  - Hero headline drops to 38px
+
+MAKE SURE the page looks polished, dark, and premium — like a top-tier 
+freelance developer who knows what they're doing.
