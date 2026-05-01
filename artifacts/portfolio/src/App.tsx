@@ -520,14 +520,20 @@ function Contact() {
     setLoading(true);
     setError("");
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch("https://formspree.io/f/mlgzeqgy", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+          budget: formData.budget,
+          _subject: "New project inquiry — Build With Sam",
+        }),
       });
       if (!res.ok) {
         const data = await res.json();
-        throw new Error(data.error || "Something went wrong.");
+        throw new Error(data.error || "Something went wrong. Please try again.");
       }
       setSubmitted(true);
     } catch (err) {
