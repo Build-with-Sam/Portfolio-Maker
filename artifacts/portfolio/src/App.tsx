@@ -305,7 +305,7 @@ function Hero() {
           className="fade-in"
           style={{ color: "var(--text-secondary)", fontSize: "clamp(16px, 2.5vw, 19px)", lineHeight: 1.7, marginBottom: 40, maxWidth: 580, margin: "0 auto 40px" }}
         >
-          FlutterFlow developer &amp; AI-powered builder.
+          Mobile app developer &amp; AI-powered builder.
           <br />
           From idea to App Store — fast, clean, and built to last.
         </p>
@@ -453,20 +453,13 @@ function About() {
   return (
     <section id="about" style={{ padding: "100px 24px", maxWidth: 1200, margin: "0 auto" }}>
       <p className="section-label fade-in">The Builder</p>
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1.2fr", gap: 64, alignItems: "center", marginTop: 16 }} className="about-grid">
-        <div className="fade-in">
-          <img
-            src="/profile.jpg"
-            alt="Samuel — Build With Sam"
-            style={{ width: "100%", borderRadius: 16, objectFit: "cover", aspectRatio: "3/4", border: "1px solid var(--border)", display: "block" }}
-          />
-        </div>
+      <div style={{ display: "grid", gridTemplateColumns: "1.2fr 1fr", gap: 64, alignItems: "center", marginTop: 16 }} className="about-grid">
         <div className="fade-in">
           <h2 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 32, fontWeight: 700, color: "var(--text-primary)", marginBottom: 24, lineHeight: 1.2 }}>
             Who is Build With Sam?
           </h2>
           <p style={{ color: "var(--text-secondary)", fontSize: 16, lineHeight: 1.8, marginBottom: 20 }}>
-            I'm Samuel — a mobile app developer based in Nigeria, building products for founders, startups, and businesses across the world. I specialize in FlutterFlow and vibe coding — a modern approach that combines no-code tools with AI assistance to ship apps faster than traditional development, without cutting corners on quality or design.
+            I'm Samuel, a mobile app developer based in Nigeria, building products for founders, startups, and businesses across the world. I specialize in FlutterFlow and vibe coding, a modern approach that combines no-code tools with AI assistance to ship apps faster than traditional development, without cutting corners on quality or design.
           </p>
           <p style={{ color: "var(--text-secondary)", fontSize: 16, lineHeight: 1.8, marginBottom: 32 }}>
             When you work with me, you're not getting a factory. You're getting a focused builder who cares about your product, communicates clearly, and delivers what he promises.
@@ -478,6 +471,13 @@ function About() {
               </span>
             ))}
           </div>
+        </div>
+        <div className="fade-in">
+          <img
+            src="/profile.jpg"
+            alt="Samuel, Build With Sam"
+            style={{ width: "100%", borderRadius: 16, objectFit: "cover", aspectRatio: "3/4", border: "1px solid var(--border)", display: "block" }}
+          />
         </div>
       </div>
       <style>{`@media (max-width: 768px) { .about-grid { grid-template-columns: 1fr !important; gap: 40px !important; } }`}</style>
