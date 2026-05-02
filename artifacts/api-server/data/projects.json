@@ -1,0 +1,35 @@
+[
+  {
+    "id": "project-one",
+    "title": "Your First App",
+    "tagline": "A placeholder — replace with your real project",
+    "description": "Add your project description here. What was the problem? What did you build? What was the result?",
+    "tags": ["Mobile App", "iOS & Android"],
+    "imageUrl": "",
+    "liveUrl": "",
+    "featured": true,
+    "year": "2024"
+  },
+  {
+    "id": "project-two",
+    "title": "Your Second App",
+    "tagline": "A placeholder — replace with your real project",
+    "description": "Add your project description here. What problem did this solve? Who was the client? What stack did you use?",
+    "tags": ["Mobile App", "Firebase"],
+    "imageUrl": "",
+    "liveUrl": "",
+    "featured": true,
+    "year": "2024"
+  },
+  {
+    "id": "project-three",
+    "title": "Your Third App",
+    "tagline": "A placeholder — replace with your real project",
+    "description": "Add your project description here. Describe the app, the client, and the outcome.",
+    "tags": ["Mobile App", "UI/UX"],
+    "imageUrl": "",
+    "liveUrl": "",
+    "featured": true,
+    "year": "2023"
+  }
+]

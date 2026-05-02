@@ -1,0 +1,301 @@
+The site is live at https://portfolio-maker--tochukwuonwegba.replit.app
+
+The admin panel at /admin.html is returning an empty page. 
+Diagnose and fix this. Do NOT rebuild anything else.
+
+Check the following in order:
+
+1. Does admin.html exist in the root folder?
+   If it does not exist — create it now using the full spec below.
+   If it exists but is empty — fill it with the full spec below.
+
+2. Does server.js exist and is it correctly serving static files 
+   from the root directory?
+   Make sure it includes:
+   app.use(express.static(__dirname));
+   This line must be present so that admin.html, 
+   projects.html, project.html are all served correctly.
+
+3. Is the Express server actually running?
+   Check that server.js listens on process.env.PORT || 3000
+   and that package.json scripts.start is "node server.js"
+   and that .replit run command is "npm install && node server.js"
+
+---
+
+If admin.html needs to be created, here is the full spec:
+
+Create admin.html in the root folder with:
+- Same Google Fonts import as index.html 
+  (Syne + DM Sans from Google Fonts)
+- Link to same style.css
+- Dark background matching the main site
+
+PASSWORD GATE (full page, shown on load):
+- Full viewport, dark bg (#080A0D), centered card
+- Card: background #0F1318, border 1px solid rgba(255,255,255,0.07),
+  border-radius 20px, padding 48px, max-width 400px, text-align center
+- Logo: <img src="./logo.png" height="64" style="margin-bottom:24px">
+- Heading (Syne, 24px, white): "Admin Panel"
+- Subtext (14px, muted #6B7A90): "Build With Sam"
+- Password input: full width, background #080A0D, 
+  border 1px solid rgba(255,255,255,0.07), color white,
+  padding 14px 18px, border-radius 10px, font-size 15px,
+  margin: 24px 0 16px, outline none,
+  focus border-color #00D4A0
+- "Unlock" button: full width, background #00D4A0, color #080A0D,
+  padding 14px, border-radius 10px, font-family Syne, 
+  font-weight 700, font-size 15px, border none, cursor pointer
+- Error text (hidden by default): font-size 13px, color #ff5050,
+  margin-top 12px, id="authError"
+- On unlock click:
+    if input value === "buildwithsam2025":
+      sessionStorage.setItem('bws_auth', 'true')
+      hide gate div, show admin panel div
+    else:
+      show authError text "Incorrect password"
+      add shake CSS animation to input
+- On page load:
+    if sessionStorage.getItem('bws_auth') === 'true':
+      hide gate div immediately, show admin panel div
+
+ADMIN PANEL (hidden by default, shown after auth):
+id="adminPanel", display none initially
+
+Sticky top bar:
+  background #0F1318, border-bottom 1px solid rgba(255,255,255,0.07),
+  padding 16px 32px, display flex, justify-content space-between,
+  align-items center, position sticky, top 0, z-index 10
+  Left: logo (32px) + "Admin Panel" text (Syne 18px white)
+  Right: 
+    "← View Site" link (14px, muted, href="/" target="_blank")
+    "Log Out" button (outlined, small, 
+      onclick: sessionStorage.removeItem('bws_auth'), 
+      then location.reload())
+
+Main content: display grid, grid-template-columns 1fr 2fr, 
+gap 32px, padding 32px, max-width 1200px, margin 0 auto
+
+LEFT PANEL — Project List:
+  background #0F1318, border 1px solid rgba(255,255,255,0.07),
+  border-radius 16px, padding 24px
+  Header row: "Projects" (Syne 18px) + 
+    "＋ New" button (small, green filled, onclick clearForm())
+  Project list div id="projectList" — populated by fetchProjects()
+  Each project row:
+    display flex, justify-content space-between, align-items center,
+    padding 12px 0, border-bottom 1px solid rgba(255,255,255,0.07)
+    Left: project title (14px white bold) + year (12px muted)
+    Right: 
+      Edit button (12px, outlined green, onclick editProject(id))
+      Delete button (12px, outlined red #ff5050, onclick deleteProject(id))
+
+RIGHT PANEL — Add/Edit Form:
+  background #0F1318, border 1px solid rgba(255,255,255,0.07),
+  border-radius 16px, padding 32px
+  Form heading id="formHeading": "Add New Project" (Syne 22px)
+  
+  Hidden input id="editingId" (stores id when editing)
+  
+  Fields (each wrapped in div.form-group with label + input):
+    Title (text, id="fTitle", required)
+    Tagline (text, id="fTagline" — one line summary)
+    Description (textarea, id="fDesc", rows 6)
+    Tags (text, id="fTags", placeholder "Mobile App, Firebase, iOS")
+    Image URL (text, id="fImage", placeholder "Paste image URL here")
+    Live App URL (text, id="fLive", placeholder "https://...")
+    Year (text, id="fYear", placeholder "2024")
+    Featured on homepage (checkbox, id="fFeatured")
+  
+  Use these input styles:
+    width 100%, background #080A0D, 
+    border 1px solid rgba(255,255,255,0.07),
+    color #EDF2F7, padding 12px 16px, border-radius 8px,
+    font-family DM Sans, font-size 14px, margin-top 6px,
+    outline none, transition border-color 0.2s
+    focus: border-color #00D4A0
+  
+  Labels: font-size 12px, letter-spacing 2px, 
+    text-transform uppercase, color #6B7A90, 
+    font-weight 500, display block, margin-top 16px
+
+  Button row (margin-top 24px, display flex, gap 12px):
+    "Save Project" button (filled green, onclick saveProject())
+    "Clear" button (text style, muted, onclick clearForm())
+
+JAVASCRIPT for admin panel:
+
+const ADMIN_PASSWORD = 'buildwithsam2025';
+const ADMIN_HEADER = { 
+  'Content-Type': 'application/json', 
+  'x-admin-password': ADMIN_PASSWORD 
+};
+
+async function fetchProjects() {
+  const res = await fetch('/api/projects');
+  const projects = await res.json();
+  const list = document.getElementById('projectList');
+  list.innerHTML = '';
+  projects.forEach(p => {
+    const row = document.createElement('div');
+    row.className = 'project-row';
+    row.innerHTML = `
+      <div>
+        <div style="font-weight:700;font-size:14px;
+          color:#EDF2F7">${p.title}</div>
+        <div style="font-size:12px;color:#6B7A90">${p.year}</div>
+      </div>
+      <div style="display:flex;gap:8px">
+        <button onclick="editProject('${p.id}')" 
+          class="btn-edit">Edit</button>
+        <button onclick="deleteProject('${p.id}','${p.title}')" 
+          class="btn-delete">Delete</button>
+      </div>`;
+    list.appendChild(row);
+  });
+}
+
+function clearForm() {
+  document.getElementById('editingId').value = '';
+  document.getElementById('formHeading').textContent = 'Add New Project';
+  document.getElementById('fTitle').value = '';
+  document.getElementById('fTagline').value = '';
+  document.getElementById('fDesc').value = '';
+  document.getElementById('fTags').value = '';
+  document.getElementById('fImage').value = '';
+  document.getElementById('fLive').value = '';
+  document.getElementById('fYear').value = '';
+  document.getElementById('fFeatured').checked = false;
+}
+
+async function editProject(id) {
+  const res = await fetch('/api/projects');
+  const projects = await res.json();
+  const p = projects.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById('editingId').value = p.id;
+  document.getElementById('formHeading').textContent = 'Edit Project';
+  document.getElementById('fTitle').value = p.title || '';
+  document.getElementById('fTagline').value = p.tagline || '';
+  document.getElementById('fDesc').value = p.description || '';
+  document.getElementById('fTags').value = 
+    (p.tags || []).join(', ');
+  document.getElementById('fImage').value = p.imageUrl || '';
+  document.getElementById('fLive').value = p.liveUrl || '';
+  document.getElementById('fYear').value = p.year || '';
+  document.getElementById('fFeatured').checked = p.featured || false;
+}
+
+async function saveProject() {
+  const editingId = document.getElementById('editingId').value;
+  const tagsRaw = document.getElementById('fTags').value;
+  const data = {
+    title: document.getElementById('fTitle').value,
+    tagline: document.getElementById('fTagline').value,
+    description: document.getElementById('fDesc').value,
+    tags: tagsRaw.split(',').map(t => t.trim()).filter(Boolean),
+    imageUrl: document.getElementById('fImage').value,
+    liveUrl: document.getElementById('fLive').value,
+    year: document.getElementById('fYear').value,
+    featured: document.getElementById('fFeatured').checked
+  };
+  try {
+    let res;
+    if (editingId) {
+      res = await fetch('/api/projects/' + editingId, {
+        method: 'PUT',
+        headers: ADMIN_HEADER,
+        body: JSON.stringify(data)
+      });
+    } else {
+      res = await fetch('/api/projects', {
+        method: 'POST',
+        headers: ADMIN_HEADER,
+        body: JSON.stringify(data)
+      });
+    }
+    if (res.ok) {
+      showToast(editingId ? 
+        '✓ Project updated!' : '✓ Project saved!', 'green');
+      clearForm();
+      fetchProjects();
+    } else {
+      showToast('Something went wrong. Try again.', 'red');
+    }
+  } catch(e) {
+    showToast('Something went wrong. Try again.', 'red');
+  }
+}
+
+async function deleteProject(id, title) {
+  if (!confirm('Delete "' + title + '"? This cannot be undone.')) 
+    return;
+  try {
+    const res = await fetch('/api/projects/' + id, {
+      method: 'DELETE',
+      headers: ADMIN_HEADER
+    });
+    if (res.ok) {
+      showToast('Project deleted.', 'green');
+      fetchProjects();
+    } else {
+      showToast('Something went wrong.', 'red');
+    }
+  } catch(e) {
+    showToast('Something went wrong.', 'red');
+  }
+}
+
+function showToast(msg, type) {
+  const toast = document.createElement('div');
+  toast.textContent = msg;
+  toast.style.cssText = `
+    position:fixed; bottom:24px; right:24px; z-index:999;
+    padding:14px 24px; border-radius:10px; font-size:14px;
+    font-family:'DM Sans',sans-serif; font-weight:500;
+    animation: slideIn 0.3s ease;
+    ${type === 'green' 
+      ? 'background:rgba(0,212,160,0.15);border:1px solid #00D4A0;color:#00D4A0;' 
+      : 'background:rgba(255,80,80,0.1);border:1px solid #ff5050;color:#ff5050;'}
+  `;
+  document.body.appendChild(toast);
+  setTimeout(() => toast.remove(), 3000);
+}
+
+// Init
+fetchProjects();
+
+Add this CSS to the page (in a <style> tag in the head):
+@keyframes slideIn {
+  from { transform: translateX(40px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  25% { transform: translateX(-8px); }
+  75% { transform: translateX(8px); }
+}
+.project-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.btn-edit {
+  font-size: 12px; padding: 6px 12px; border-radius: 6px;
+  border: 1px solid #00D4A0; color: #00D4A0;
+  background: transparent; cursor: pointer;
+}
+.btn-delete {
+  font-size: 12px; padding: 6px 12px; border-radius: 6px;
+  border: 1px solid #ff5050; color: #ff5050;
+  background: transparent; cursor: pointer;
+}
+
+---
+
+Do not touch index.html, style.css, projects.html, 
+project.html, or any other existing file.
+Only fix server.js static file serving and 
+create/fix admin.html.

@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { BrowserRouter, Routes, Route, Link, useNavigate } from "react-router-dom";
 import "./index.css";
-import { projects } from "./data/projects";
 import ProjectPage from "./pages/ProjectPage";
+import AdminPage from "./pages/AdminPage";
 
 function useIntersectionObserver() {
   useEffect(() => {
@@ -339,7 +339,28 @@ function TrustBar() {
   );
 }
 
+interface ApiProject {
+  id: string;
+  title: string;
+  tagline: string;
+  description: string;
+  tags: string[];
+  imageUrl: string;
+  liveUrl: string;
+  featured: boolean;
+  year: string;
+}
+
 function Work() {
+  const [projects, setProjects] = useState<ApiProject[]>([]);
+
+  useEffect(() => {
+    fetch("/api/projects")
+      .then((r) => r.json())
+      .then(setProjects)
+      .catch(() => {});
+  }, []);
+
   return (
     <section id="work" style={{ padding: "100px 24px", maxWidth: 1200, margin: "0 auto" }}>
       <p className="section-label fade-in">Selected Work</p>
@@ -359,21 +380,29 @@ function Work() {
               (e.currentTarget as HTMLElement).style.transform = "translateY(0)";
             }}
           >
-            <div style={{ width: "100%", paddingTop: "56.25%", background: "linear-gradient(135deg, rgba(0,200,150,0.08), rgba(0,152,212,0.08))", position: "relative", borderBottom: "1px solid var(--border)" }}>
-              <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
-                <div style={{ width: 60, height: 60, borderRadius: "50%", background: "rgba(0,200,150,0.1)", border: "1px solid rgba(0,200,150,0.2)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
-                    <rect x="5" y="2" width="14" height="20" rx="2" stroke="#00C896" strokeWidth="1.5"/>
-                    <circle cx="12" cy="18" r="1" fill="#00C896"/>
-                  </svg>
+            <div style={{ width: "100%", paddingTop: "56.25%", position: "relative", borderBottom: "1px solid var(--border)", overflow: "hidden" }}>
+              {project.imageUrl ? (
+                <img
+                  src={project.imageUrl}
+                  alt={project.title}
+                  style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }}
+                />
+              ) : (
+                <div style={{ position: "absolute", inset: 0, background: "linear-gradient(135deg, rgba(0,200,150,0.08), rgba(0,152,212,0.08))", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                  <div style={{ width: 60, height: 60, borderRadius: "50%", background: "rgba(0,200,150,0.1)", border: "1px solid rgba(0,200,150,0.2)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+                      <rect x="5" y="2" width="14" height="20" rx="2" stroke="#00C896" strokeWidth="1.5"/>
+                      <circle cx="12" cy="18" r="1" fill="#00C896"/>
+                    </svg>
+                  </div>
                 </div>
-              </div>
+              )}
             </div>
             <div style={{ padding: "24px" }}>
               <h3 style={{ fontFamily: "'Space Grotesk', sans-serif", fontSize: 20, fontWeight: 700, color: "var(--text-primary)", marginBottom: 8 }}>
-                {project.name}
+                {project.title}
               </h3>
-              <p style={{ color: "var(--text-secondary)", fontSize: 14, marginBottom: 16, lineHeight: 1.6 }}>{project.shortDesc}</p>
+              <p style={{ color: "var(--text-secondary)", fontSize: 14, marginBottom: 16, lineHeight: 1.6 }}>{project.tagline}</p>
               <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 20 }}>
                 {project.tags.map((tag) => (
                   <span key={tag} style={{ fontSize: 12, padding: "4px 10px", background: "rgba(0,200,150,0.06)", border: "1px solid rgba(0,200,150,0.25)", borderRadius: 20, color: "var(--accent-green)", fontFamily: "'Space Grotesk', sans-serif", fontWeight: 500 }}>
@@ -792,6 +821,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/project/:id" element={<ProjectPage />} />
+        <Route path="/admin" element={<AdminPage />} />
       </Routes>
     </BrowserRouter>
   );
