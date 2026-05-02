@@ -669,6 +669,103 @@ function Footer() {
   );
 }
 
+function Testimonials() {
+  return (
+    <section
+      id="testimonials"
+      style={{ background: "var(--bg-section)", padding: "100px 24px" }}
+    >
+      <div style={{ maxWidth: 1200, margin: "0 auto" }}>
+        <div className="fade-in" style={{ marginBottom: 56 }}>
+          <p className="section-label">Client Testimonials</p>
+          <h2 className="section-heading">What Clients Say</h2>
+          <p style={{ color: "var(--text-secondary)", fontSize: 16, marginTop: 16, maxWidth: 480 }}>
+            Don't take my word for it — hear directly from people who've worked with me.
+          </p>
+        </div>
+
+        <div
+          className="fade-in"
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
+            gap: 32,
+            alignItems: "start",
+          }}
+        >
+          {/* VocalVideo testimonial */}
+          <div
+            style={{
+              background: "var(--bg-card)",
+              border: "1px solid var(--border)",
+              borderRadius: 20,
+              padding: 28,
+              transition: "border-color 0.3s, box-shadow 0.3s",
+            }}
+            onMouseEnter={(e) => {
+              (e.currentTarget as HTMLElement).style.borderColor = "rgba(0,200,150,0.3)";
+              (e.currentTarget as HTMLElement).style.boxShadow = "0 0 32px var(--accent-glow)";
+            }}
+            onMouseLeave={(e) => {
+              (e.currentTarget as HTMLElement).style.borderColor = "var(--border)";
+              (e.currentTarget as HTMLElement).style.boxShadow = "none";
+            }}
+          >
+            <p className="section-label" style={{ marginBottom: 16 }}>Video Testimonial</p>
+            <div style={{ borderRadius: 12, overflow: "hidden" }}>
+              <div style={{ position: "relative", width: "100%", height: 0, paddingTop: "177.78%", overflow: "hidden" }}>
+                <iframe
+                  allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  width="100%"
+                  frameBorder="0"
+                  name="vocalvideo_180444"
+                  scrolling="no"
+                  sandbox="allow-same-origin allow-scripts allow-popups allow-forms"
+                  src="https://vocalvideo.com/embed/v1/videos/180444"
+                  title="Client Testimonial — Vocal Video"
+                  style={{ position: "absolute", left: 0, top: 0, width: "100%", height: "100%", zIndex: 1, background: "transparent" }}
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* YouTube testimonial */}
+          <div
+            style={{
+              background: "var(--bg-card)",
+              border: "1px solid var(--border)",
+              borderRadius: 20,
+              padding: 28,
+              transition: "border-color 0.3s, box-shadow 0.3s",
+            }}
+            onMouseEnter={(e) => {
+              (e.currentTarget as HTMLElement).style.borderColor = "rgba(0,200,150,0.3)";
+              (e.currentTarget as HTMLElement).style.boxShadow = "0 0 32px var(--accent-glow)";
+            }}
+            onMouseLeave={(e) => {
+              (e.currentTarget as HTMLElement).style.borderColor = "var(--border)";
+              (e.currentTarget as HTMLElement).style.boxShadow = "none";
+            }}
+          >
+            <p className="section-label" style={{ marginBottom: 16 }}>Video Testimonial</p>
+            <div style={{ position: "relative", width: "100%", height: 0, paddingTop: "56.25%", borderRadius: 12, overflow: "hidden", background: "var(--bg-dark)" }}>
+              <iframe
+                src="https://www.youtube.com/embed/-7el_YxBHjY"
+                title="Client Testimonial"
+                frameBorder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+                style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", borderRadius: 12 }}
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function HomePage() {
   useIntersectionObserver();
   return (
@@ -678,6 +775,7 @@ function HomePage() {
         <TrustBar />
         <Work />
         <Services />
+        <Testimonials />
         <About />
         <BookACall />
         <Contact />
